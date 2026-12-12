@@ -9,7 +9,7 @@ class NavBar extends React.Component {
             <>
                 <header className="navbar">
                     <Link to="/" className="badge">
-                        <span className="dot"></span> À votre service
+                        <span className="dot"></span> Ready to work
                     </Link>
                     <nav className="nav-links">
                         <Link to="/experience">Expérience <span>[{EXPERIENCE.length}]</span></Link>
