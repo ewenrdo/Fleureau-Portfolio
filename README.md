@@ -27,4 +27,4 @@ Je vous invite à me contacter pour toute demande d'utilisation de ce projet : c
 
 L'accord de Margaux Fleureau est également nécessaire pour toute utilisation de ce projet.
 
-2024 - 2026 (c) Tous droits réservés. Ewen Rodrigues de Oliveira.
+2024 - 2027 (c) Tous droits réservés. Ewen Rodrigues de Oliveira.
