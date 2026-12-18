@@ -914,22 +914,33 @@ body {
         margin: 0;
     }
 
-    .canva-wrapper {
-        position: relative;
-        width: 100%;
-        padding-top: 56.25%; /* Ratio 16:9 */
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid #eaeaea;
-    }
+    .presentation-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #0f0f0f;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
 
-    .canva-wrapper iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border: none;
+        &:hover {
+            color: #ec2525;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #ec2525;
+            outline-offset: 4px;
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
     }
 
     /* Responsive */
