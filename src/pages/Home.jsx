@@ -67,7 +67,7 @@ class Home extends Component {
                         <div className="bio">
                             <h2>Étudiante en communication</h2>
                             <p>Étudiante et ambassadrice de l'ISCOM Paris, passionnée par la communication et le cinéma.</p>
-                            <button className="btn-black">Discutons ↗</button>
+                            <a href="/contact" className="btn-black">Discutons ↗</a>
                         </div>
 
                         <div className="socials">
