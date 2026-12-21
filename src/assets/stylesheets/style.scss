@@ -414,12 +414,30 @@ body {
 
     .list-row {
         display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+        flex-direction: column;
         padding: 24px 2rem;
         border-bottom: 1px solid #e5e5e5;
         /* Bordure sombre fine sur fond clair */
         transition: background-color 0.2s ease;
+    }
+
+    .experience-trigger {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .experience-trigger:focus-visible {
+        outline: 2px solid #0f0f0f;
+        outline-offset: 6px;
     }
 
     .list-row:first-child {
@@ -460,9 +478,17 @@ body {
 
     /* Partie Droite : Date */
     .row-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
         text-align: right;
         white-space: nowrap;
         padding-left: 20px;
+    }
+
+    .accordion-icon {
+        font-size: 1.25rem;
+        line-height: 1;
     }
 
     .row-date {
@@ -471,13 +497,25 @@ body {
         font-weight: 500;
     }
 
+    .experience-details {
+        max-width: 70%;
+        padding-top: 16px;
+        font-size: 0.88rem;
+        color: #777777;
+        line-height: 1.6;
+    }
+
+    .experience-details p {
+        white-space: pre-line;
+    }
+
     /* Mobile responsive */
     @media screen and (max-width: 768px) {
         .experience-container {
             padding: 20px;
         }
 
-        .list-row {
+        .experience-trigger {
             flex-direction: column;
             gap: 10px;
         }
@@ -489,6 +527,10 @@ body {
         .row-right {
             text-align: left;
             padding-left: 0;
+        }
+
+        .experience-details {
+            max-width: 100%;
         }
     }
 }
