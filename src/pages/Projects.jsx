@@ -32,6 +32,7 @@ export const projectsData = [
         "title": "Métro, Boulot, Jaby",
         "client": "Au Café Jaby • Paris 15e",
         "category": "Événementiel",
+        "additionalCategories": ["Communication 360"],
         "year": "2026",
         "coverImage": "/images/cafe-jaby.png",
         "role": "N/A",
@@ -44,6 +45,7 @@ export const projectsData = [
         "title": "Prévention contre l'isolement des personnes âgées",
         "client": "Mairie de l'Île-aux-Moines",
         "category": "Événementiel",
+        "additionalCategories": ["Création"],
         "year": "2026",
         "coverImage": "/images/mairie-ile-au-moines.png",
         "role": "N/A",
@@ -64,6 +66,8 @@ export const projectsData = [
         "presentationUrl": "/slides/airfrance.pdf"
     }
 ]
+
+const getProjectCategories = (project) => [project.category, ...(project.additionalCategories || [])];
 
 class Projects extends React.Component {
     state = {
@@ -91,13 +95,13 @@ class Projects extends React.Component {
 
     render() {
         const { selectedCategory, activeProject } = this.state;
-        const categories = ['Tous', 'Stratégie', 'Événementiel'];
+        const categories = ['Tous', 'Stratégie', 'Événementiel', 'Communication 360', 'Création'];
 
         const data = projectsData || [];
 
         const filteredProjects = selectedCategory === 'Tous'
             ? data
-            : data.filter(p => p.category === selectedCategory);
+            : data.filter(p => getProjectCategories(p).includes(selectedCategory));
         const presentationHref = activeProject?.presentationUrl.toLowerCase().endsWith('.pdf')
             ? `${activeProject.presentationUrl}#toolbar=0&navpanes=0&scrollbar=0`
             : activeProject?.presentationUrl;
@@ -138,7 +142,7 @@ class Projects extends React.Component {
                                         alt={project.title}
                                         draggable="false"
                                     />
-                                    <span className="project-badge">{project.category}</span>
+                                    <span className="project-badge">{getProjectCategories(project).join(' • ')}</span>
                                 </div>
                                 <div className="project-info">
                                     <div className="project-header-row">
@@ -159,7 +163,7 @@ class Projects extends React.Component {
                             <button className="modal-close" onClick={this.closeProject}>✕</button>
 
                             <header className="modal-header">
-                                <span className="modal-category">{activeProject.category} • {activeProject.year}</span>
+                                <span className="modal-category">{getProjectCategories(activeProject).join(' • ')} • {activeProject.year}</span>
                                 <h2 className="modal-title">{activeProject.title}</h2>
                                 <p className="modal-client">{activeProject.client}</p>
                             </header>

@@ -13,6 +13,8 @@ class Home extends Component {
     }
 
     handleMouseMove = (e) => {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+
         const rect = e.currentTarget.getBoundingClientRect();
         this.setState({
             cursorPos: {
@@ -20,6 +22,12 @@ class Home extends Component {
                 y: e.clientY - rect.top
             }
         });
+    };
+
+    handleMouseEnter = () => {
+        if (window.matchMedia('(hover: hover)').matches) {
+            this.setState({ isHovered: true });
+        }
     };
 
     render() {
@@ -48,7 +56,7 @@ class Home extends Component {
                     <div
                         className="portrait-wrapper"
                         onMouseMove={this.handleMouseMove}
-                        onMouseEnter={() => this.setState({ isHovered: true })}
+                        onMouseEnter={this.handleMouseEnter}
                         onMouseLeave={() => this.setState({ isHovered: false })}
                     >
                         {/* Image de base en Noir & Blanc */}
